@@ -46,6 +46,22 @@ def test_mangled_field2():
     assert test_result == benchmark
 
 
+def test_useragent_escaped_quotes():
+    """Keep the complete User-Agent, including its original escapes."""
+    agent = r"Example/1.0 (\"beta\") Extra/2.0"
+    logline = "192.0.2.1 - - [14/Jan/2014:09:36:50 -0800] "
+    logline += f'"GET / HTTP/1.1" 200 42 "-" "{agent}"'
+    assert LogParser(logline).useragent == agent
+
+
+def test_useragent_escaped_backslash():
+    """An escaped backslash must not consume the closing quote."""
+    agent = r"Example/1.0\\"
+    logline = "192.0.2.1 - - [14/Jan/2014:09:36:50 -0800] "
+    logline += f'"GET / HTTP/1.1" 200 42 "-" "{agent}"'
+    assert LogParser(logline).useragent == agent
+
+
 def test_assign_ip():
     """Test assignment of an ipaddress."""
     lp = LogParser(42)

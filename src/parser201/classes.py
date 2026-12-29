@@ -88,7 +88,7 @@ class LogParser:
     _sc = r"(\d{3})"
     _ds = r"(\S+)"
     _re = r'"((?:[^"]|\")*?)"'
-    _ua = r'"((?:[^"]|\")*?|-)"'
+    _ua = r'"((?:[^"\\]|\\.)*)"'
     _regex = rf"{_ip} {_ui} {_un} {_ts} {_rl} {_sc} {_ds} {_re} {_ua}"
 
     # A list of labels (in the correct order) used to render string
