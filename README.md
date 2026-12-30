@@ -15,9 +15,9 @@ alt="Dinobox Logo" width="120"/>
 
 ## Features
 
-The centerpiece of the parser201 module is the LogParser class. The
-class initializer takes a single line from an Apache access log file and
-extracts the individual fields into attributes within an object.
+The `parser201` module provides the `LogParser` class, which parses a
+single line from an Apache access log and exposes its fields as object
+attributes.
 
 ## Installation
 
@@ -27,9 +27,8 @@ pip3 install parser201
 
 ## Usage
 
-The most common use-case for parser201 is importing individual lines
-from an Apache access log file and creating LogParser objects, like
-this:
+Read lines from an Apache access log and create a `LogParser` object for
+each line:
 
 ```python
 from parser201 import LogParser
@@ -37,12 +36,12 @@ from parser201 import LogParser
 with open('access.log', 'r') as f:
     for line in f:
         lp = LogParser(line)
-        # Use lp as desired: add to List, Dictionary, etc.
+        # Use lp as needed, for example by adding it to a list.
 ```
 
 ## Documentation
 
-See: [parser201 Documentation][def].
+See the [parser201 documentation][def].
 
 <!--------------------------------------------------------------------->
 
