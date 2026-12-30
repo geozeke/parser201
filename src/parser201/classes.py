@@ -1,4 +1,4 @@
-"""LogParser Class."""
+"""Parse Apache access log lines."""
 
 import datetime as dt
 import re
@@ -8,11 +8,7 @@ from typing import Union
 
 
 class TZ(Enum):
-    """Timestamp adjustment enum.
-
-    Enum to determine the timezone adjustment of the timestamp property
-    of a `LogParser` object.
-    """
+    """Select the timezone adjustment for a `LogParser` timestamp."""
 
     original = auto()
     """Keep the original timezone from the log data."""
@@ -20,7 +16,7 @@ class TZ(Enum):
     """Convert the timezone from the log data to UTC."""
 
     def __eq__(self, other) -> bool:
-        """Compare the values of two TZ Enums.
+        """Compare the values of two `TZ` members.
 
         Parameters
         ----------
@@ -30,25 +26,21 @@ class TZ(Enum):
         Returns
         -------
         bool
-            True if two TZ Enums are equal, False otherwise.
+            Whether the two `TZ` values are equal.
         """
         return self.value == other.value
 
 
 class FMT(Enum):
-    """Timestamp format enum.
-
-    Enum to determine the format for the timestamp attribute of a
-    `LogParser` object.
-    """
+    """Select the format of a `LogParser` timestamp."""
 
     string = auto()
     """Store the timestamp as a string."""
     date_obj = auto()
-    """Store the timestamp as a python date-time object."""
+    """Store the timestamp as a Python datetime object."""
 
     def __eq__(self, other) -> bool:
-        """Compare the values of two FMT Enums.
+        """Compare the values of two `FMT` members.
 
         Parameters
         ----------
@@ -58,17 +50,13 @@ class FMT(Enum):
         Returns
         -------
         bool
-            True if two FMT Enums are equal, False otherwise.
+            Whether the two `FMT` values are equal.
         """
         return self.value == other.value
 
 
 class LogParser:
-    """Base class of all LogParser objects.
-
-    LogParser objects are created using the class initializer, discussed
-    below.
-    """
+    """Parse a line from an Apache access log."""
 
     # Class variables
 
@@ -116,29 +104,19 @@ class LogParser:
     ) -> None:
         """Initialize a LogParser object.
 
-        The class initializer takes a single line (as a string) from an
-        Apache access log file and extracts the individual fields into
-        attributes within an object. Parameters to the initializer are
-        discussed below.
+        Extract fields from an Apache access log line into attributes.
+        If the line is invalid, all attributes are set to `None`.
 
         Parameters
-        ---------
+        ----------
         line : str
             A single line from an Apache access log.
         timezone : TZ, optional
-            During parsing, adjust the timestamp of the `LogParser`
-            object to match a particular timezone. Default is
-            *TZ.original* (no adjustment). *TZ.utc* adjusts the
-            timestamp to [UTC](https:\
-            //en.wikipedia.org/wiki/Coordinated_Universal_Time), default
-            is TZ.original.
+            Timezone adjustment. `TZ.original` preserves the original
+            offset, while `TZ.utc` converts the timestamp to UTC.
         dts_format : FMT, optional
-            Set the format of the date timestamp attribute of the
-            `LogParser` object. Default is *FMT.string*. Using
-            *FMT.date_obj* will store the timestamp attribute as a
-            Python [datetime object](https:\
-            //docs.python.org/3/library/datetime.html), default is
-            FMT.string.
+            Timestamp format. `FMT.string` stores a string, while
+            `FMT.date_obj` stores a Python `datetime.datetime` object.
 
         Attributes
         ----------
@@ -151,7 +129,7 @@ class LogParser:
             of the page from which this request was initiated. If none
             is present, this attribute is set to `-`.
         requestline : str
-            The request line from the client. (e.g. `"GET / HTTP/1.0"`).
+            The request line from the client, for example `"GET / HTTP/1.0"`.
         statuscode : int
             The status code sent from the server to the client (`200`,
             `404`, etc.).
@@ -169,7 +147,7 @@ class LogParser:
             otherwise.
         userid : str
             The identity of the user determined by `identd` (not usually
-            used since not reliable). If `identd` is not present, this
+            used because it is unreliable). If `identd` is not present, this
             attribute is set to `-`.
         username : str
             The user name determined by HTTP authentication. If no
@@ -177,19 +155,20 @@ class LogParser:
 
         Examples
         --------
-        Creating a `LogParser` object with default options. The
+        Create a `LogParser` object with default options. The
         timestamp attribute will not be adjusted and will be stored as a
         string.
         >>> from parser201 import LogParser
-        >>> line = # a line from an Apache access log
+        >>> line = ('192.0.2.1 - - [24/Mar/2009:18:07:16 +0100] '
+        ...         '"GET / HTTP/1.1" 200 42 "-" "Example/1.0"')
         >>> lp = LogParser(line)
 
-        Creating a `LogParser` object with custom options. The timestamp
+        Create a `LogParser` object with custom options. The timestamp
         attribute will be adjusted to UTC and will be stored as a Python
-        [datetime object](https:\
-        //docs.python.org/3/library/datetime.html).
+        `datetime.datetime` object.
         >>> from parser201 import LogParser, TZ, FMT
-        >>> line = # a line from an Apache access log
+        >>> line = ('192.0.2.1 - - [24/Mar/2009:18:07:16 +0100] '
+        ...         '"GET / HTTP/1.1" 200 42 "-" "Example/1.0"')
         >>> lp = LogParser(line, timezone=TZ.utc, dts_format=FMT.date_obj)
         """
         # Initialize data fields
@@ -253,17 +232,21 @@ class LogParser:
         return
 
     def __str__(self) -> str:
-        """`LogParser` class str method.
+        """Return a human-readable representation of the parsed fields.
 
-        The class provides a `__str__` method which renders a
-        `LogParser` object as string suitable for display.
+        Returns
+        -------
+        str
+            The fields formatted as labeled lines.
 
         Examples
         --------
         Create a `LogParser` object like this:
 
         >>> from parser201 import LogParser
-        >>> line = # a line from an Apache access log
+        >>> line = ('81.48.51.130 - - [24/Mar/2009:18:07:16 +0100] '
+        ...         '"GET /images/puce.gif HTTP/1.1" 304 2454 "-" '
+        ...         '"Mozilla/4.0 compatible; MSIE 7.0; Windows NT 5.1;"')
         >>> lp = LogParser(line)
 
         When you print it, the following is displayed:
@@ -287,8 +270,7 @@ class LogParser:
     def __eq__(self, other) -> bool:
         """Determine if two `LogParser` objects are equal.
 
-        The class provides a `__eq__` method to test for equality
-        between two `LogParser` objects.
+        Compare the types and attributes of both objects.
 
         Parameters
         ----------
@@ -298,7 +280,7 @@ class LogParser:
         Returns
         -------
         bool
-            True it two `LogParser` objects are equal, False otherwise.
+            Whether the objects have the same type and attributes.
         """
         if type(self) is not type(other):
             return False

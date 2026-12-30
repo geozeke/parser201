@@ -67,13 +67,8 @@ def make_dict(data_in, options):
 def build():
     """Build a file of data for testing.
 
-    Parameters
-    ----------
-    testData : str
-        The name of the file where test data will be stored. Note: the
-        sample log file includes several lines with various injection
-        attacks. This stresses the class initializer to handle a more
-        roboust set of use cases.
+    The sample log includes lines with injection attacks to exercise
+    the parser with a broader set of inputs.
     """
     # List to hold test cases
     L = []

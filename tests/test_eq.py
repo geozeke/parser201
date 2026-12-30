@@ -39,7 +39,7 @@ def test_eq_false():
 
 
 def test_diff_type_false():
-    """Compare a LogParser object to an objet of a different type."""
+    """Compare a LogParser object to an object of a different type."""
     line1 = '175.156.126.209 - - [31/Jan/2017:22:36:45 +0800] "GET '
     line1 += "/assets/css/new/prettyPhoto.css?cache_breaker=1.0.27012017 HTTP/"
     line1 += '1.1" 200 27463 "http://gobudgetair.com/index.php" "Mozilla/5.0 '

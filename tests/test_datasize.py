@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the dataSize attribute."""
+"""Test the datasize attribute."""
 
 import lzma
 import pickle
@@ -17,7 +17,7 @@ def pytest_generate_tests(metafunc):
     Parameters
     ----------
     metafunc : obj
-        The python object that facilitates parametrization.
+        The Python object that facilitates parametrization.
     """
     with lzma.open(TESTDATA, "rb") as f:
         test_cases = pickle.load(f)

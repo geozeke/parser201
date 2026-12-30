@@ -15,9 +15,8 @@ def test_non_str():
 def test_mangled_field1():
     """Test malformed input.
 
-    Checks to see if a line containing mangled input can be recognized.
-    In this case, I removed the space between userid and user name, so
-    it becomes '--' instead of '- -'
+    The space between the user ID and username is missing, so the fields
+    appear as '--' instead of '- -'.
     """
     logline = '198.0.200.105 -- [14/Jan/2014:09:36:50 -0800] "GET /svds.com/ '
     logline += 'rockandroll HTTP/1.1" 301 241 "-" "Mozilla/5.0 (Macintosh; '
@@ -32,9 +31,7 @@ def test_mangled_field1():
 def test_mangled_field2():
     """Test malformed input.
 
-    Checks to see if a line containing mangled input can be recognized.
-    In this case, I removed a quote mark from the beginning of the
-    request line.
+    The opening quotation mark is missing from the request line.
     """
     logline = "198.0.200.105 -- [14/Jan/2014:09:36:50 -0800] GET /svds.com/ "
     logline += 'rockandroll HTTP/1.1" 301 241 "-" "Mozilla/5.0 (Macintosh; '
@@ -63,14 +60,14 @@ def test_useragent_escaped_backslash():
 
 
 def test_assign_ip():
-    """Test assignment of an ipaddress."""
+    """Test assignment of an IP address."""
     lp = LogParser(42)
     lp.ipaddress = "192.168.1.1"
     assert lp.ipaddress == "192.168.1.1"
 
 
 def test_assign_uid():
-    """Test assignment of a userid."""
+    """Test assignment of a user ID."""
     lp = LogParser(42)
     lp.userid = "user@test.com"
     assert lp.userid == "user@test.com"
@@ -119,7 +116,7 @@ def test_assign_referrer():
 
 
 def test_assign_uagent():
-    """Test assignment of a useragent."""
+    """Test assignment of a user agent."""
     lp = LogParser(42)
     lp.useragent = "Mozilla/4.0"
     assert lp.useragent == "Mozilla/4.0"

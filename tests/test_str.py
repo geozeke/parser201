@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the str attribute."""
+"""Test the string representation."""
 
 import lzma
 import pickle
@@ -17,7 +17,7 @@ def pytest_generate_tests(metafunc):
     Parameters
     ----------
     metafunc : obj
-        The python object that facilitates parametrization.
+        The Python object that facilitates parametrization.
     """
     with lzma.open(TESTDATA, "rb") as f:
         test_cases = pickle.load(f)
@@ -25,7 +25,7 @@ def pytest_generate_tests(metafunc):
 
 
 def test_str(node):
-    """Test the str attribute.
+    """Test the string representation.
 
     Parameters
     ----------
