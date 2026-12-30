@@ -31,13 +31,12 @@ classifiers = [
 	"Topic :: System :: Logging",
 	"Topic :: System :: Systems Administration",
 	"Programming Language :: Python :: 3",
-	"Programming Language :: Python :: 3.9",
 	"Programming Language :: Python :: 3.10",
 	"Programming Language :: Python :: 3.11",
 	"Programming Language :: Python :: 3.12",
 	"Programming Language :: Python :: 3.13",
 ]
-dependencies = ["parser201"]
+dependencies = []
 
 [project.urls]
 "Source Code" = "https://github.com/geozeke/parser201"
@@ -50,14 +49,12 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 exclude = [
-	"docs/**",
-	"global-gitignore.txt",
-	"Makefile",
 	"templates/**",
 	"tests/**",
 	".gitignore",
 	"uv.lock",
 ]
+source-include = ["docs/intro.md"]
 
 [tool.pytest.ini_options]
 pythonpath = [".", "./src", "./src/parser201"]
@@ -70,9 +67,6 @@ omit = ["tests/*"]
 
 [tool.coverage.report]
 exclude_also = []
-
-[tool.uv.sources]
-parser201 = { workspace = true }
 
 [dependency-groups]
 dev = [

@@ -10,6 +10,7 @@ from pathlib import Path
 BASE = Path(__file__).parents[1]
 CHANGELOG = BASE / "CHANGELOG.md"
 PYPROJECT = BASE / "pyproject.toml"
+PACKAGE_INIT = BASE / "src" / "parser201" / "__init__.py"
 UNRELEASED = BASE / "scratch" / "unreleased.md"
 
 
@@ -58,6 +59,14 @@ def main() -> None:
             break
     with open(PYPROJECT, "w") as f:
         f.write("\n".join(pyproject) + "\n")
+
+    # Keep the public package version aligned with the project metadata.
+    package_init = PACKAGE_INIT.read_text().splitlines()
+    for i, line in enumerate(package_init):
+        if line.startswith("__version__ = "):
+            package_init[i] = f'__version__ = "{new_version}"'
+            break
+    PACKAGE_INIT.write_text("\n".join(package_init) + "\n")
 
 
 if __name__ == "__main__":

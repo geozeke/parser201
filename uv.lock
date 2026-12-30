@@ -471,9 +471,6 @@ dev = [
     { name = "ruff" },
 ]
 
-[package.metadata]
-requires-dist = [{ name = "parser201", editable = "." }]
-
 [package.metadata.requires-dev]
 dev = [
     { name = "coverage", specifier = ">=7.6.1" },
