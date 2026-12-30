@@ -1,6 +1,6 @@
 [project]
 name = "parser201"
-version = "1.6.0"
+version = "1.6.1"
 description = "Extract individual fields from lines in Apache access logs"
 authors = [{ name = "Peter Nardi", email = "geozeke@gmail.com" }]
 maintainers = [{ name = "Peter Nardi", email = "geozeke@gmail.com" }]

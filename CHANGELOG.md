@@ -2,7 +2,57 @@
 
 <!--------------------------------------------------------------------->
 
-## 1.6.0 (2026-03-06) - latest
+## 1.6.1 (2026-12-30) - latest
+
+### 🛠️ Changes
+
+- Migrate release generation to cliff (1829509)
+- Disable dependabot (a567e52)
+- Update cliff.toml (7e9e61c)
+
+### 📚 Documentation
+
+- Lint CHANGELOG for markdown errors (7e324ea)
+- Lint config.toml (e3f2f66)
+- Standardize changelog header format (2215281)
+- Update logo (3c10e61)
+
+### 🚀 Features
+
+- Allow for selective tagging (0e8cf35)
+
+### ⚙️ Miscellaneous Tasks
+
+- Lint justfile (e503910)
+- Lint justfile (b1854af)
+
+### Build
+
+- *(deps-dev)* Bump mypy from 1.20.1 to 1.20.2 (11ef5ee)
+- *(deps-dev)* Bump ruff from 0.15.11 to 0.15.12 (d6ebdb5)
+- *(deps-dev)* Bump mypy from 1.20.2 to 2.0.0 (0ee2ea8)
+
+### Dev
+
+- Bump ruff from 0.15.5 to 0.15.6 (911128e)
+- Bump coverage from 7.13.4 to 7.13.5 (38199d0)
+- Bump ruff from 0.15.6 to 0.15.7 (5f34470)
+- Update LICENSE metadata (2fb160a)
+- Bump ruff from 0.15.7 to 0.15.8 (d831c4e)
+- Bump mypy from 1.19.1 to 1.20.0 (d10fc96)
+- Bump ruff from 0.15.8 to 0.15.9 (0604ad8)
+- Bump ruff from 0.15.9 to 0.15.10 (08339f6)
+- Bump pytest from 9.0.2 to 9.0.3 (16dff0d)
+- Bump ruff from 0.15.10 to 0.15.11 (c1b6154)
+- Bump mypy from 1.20.0 to 1.20.1 (99ba51d)
+- Bump mypy from 1.20.1 to 1.20.2 (ed37166)
+- Bump ruff from 0.15.11 to 0.15.12 (ec31ade)
+- Bump mypy from 1.20.2 to 2.0.0 (943bcdc)
+- Bump dependencies (27b13f9)
+
+<!--------------------------------------------------------------------->
+
+## 1.6.0 (2026-03-06)
 
 ## ⛓️‍💥 BREAKING
 
