@@ -10,7 +10,7 @@
 <br>
 
 <img
-src="https://lh3.googleusercontent.com/d/1wy0cTkF7O8BUOH_OVZYDo_PQEh7LJ_HE"
+src="https://raw.githubusercontent.com/geozeke/parser201/main/assets/parser201-logo.png"
 alt="Dinobox Logo" width="120"/>
 
 ## Features
