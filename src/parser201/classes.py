@@ -6,6 +6,22 @@ from enum import Enum
 from enum import auto
 from typing import Union
 
+# Apache uses English month names regardless of the process locale.
+_APACHE_MONTHS = (
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+)
+
 
 class TZ(Enum):
     """Timestamp adjustment enum.
@@ -228,9 +244,11 @@ class LogParser:
         # the regex and guarantees things like "Feb 31" will be handled
         # as an invalid date.
         try:
+            day, month, rest = str(self.timestamp).split("/", 2)
+            month_number = _APACHE_MONTHS.index(month.title()) + 1
             date_obj = dt.datetime.strptime(
-                str(self.timestamp),
-                "%d/%b/%Y:%H:%M:%S %z",
+                f"{day}/{month_number}/{rest}",
+                "%d/%m/%Y:%H:%M:%S %z",
             )
         except ValueError:
             self.__none_fields()
@@ -240,7 +258,8 @@ class LogParser:
             date_obj = date_obj.astimezone(dt.timezone.utc)
 
         if dts_format == FMT.string:
-            self.timestamp = date_obj.strftime("%d/%b/%Y:%H:%M:%S %z")
+            month = _APACHE_MONTHS[date_obj.month - 1]
+            self.timestamp = date_obj.strftime(f"%d/{month}/%Y:%H:%M:%S %z")
         else:  # dts_format == FMT.date_obj
             self.timestamp = date_obj
 
