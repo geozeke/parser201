@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Test LogParser edge cases."""
 
+import locale
+
+import pytest
+
+from parser201.classes import FMT
+from parser201.classes import TZ
 from parser201.classes import LogParser
 
 
@@ -44,6 +50,39 @@ def test_mangled_field2():
     test_result = lp.ipaddress
     benchmark = None
     assert test_result == benchmark
+
+
+@pytest.mark.parametrize("locales", [("C",), ("fr_FR.UTF-8", "French_France.1252")])
+def test_apache_months(locales):
+    """Read English months and render the month after UTC conversion."""
+    line = '192.0.2.1 - - [01/mAr/2024:00:15:00 +0100] "GET / HTTP/1.1" 200 42 "-" "Example"'
+    original = locale.setlocale(locale.LC_TIME)
+    try:
+        for name in locales:
+            try:
+                locale.setlocale(locale.LC_TIME, name)
+                break
+            except locale.Error:
+                continue
+        else:
+            pytest.skip("French time locale unavailable")
+
+        entry = LogParser(line)
+        assert entry.ipaddress == "192.0.2.1"
+        assert entry.timestamp == "01/Mar/2024:00:15:00 +0100"
+        utc = LogParser(line, timezone=TZ.utc)
+        assert utc.timestamp == "29/Feb/2024:23:15:00 +0000"
+        date = LogParser(line, timezone=TZ.utc, dts_format=FMT.date_obj)
+        assert date.timestamp.isoformat() == "2024-02-29T23:15:00+00:00"
+    finally:
+        locale.setlocale(locale.LC_TIME, original)
+
+
+@pytest.mark.parametrize("day", ["01/Xxx/2024", "31/Feb/2024", "2024-03-01"])
+def test_invalid_apache_date(day):
+    """Reject unknown months, impossible dates and missing separators."""
+    line = f'192.0.2.1 - - [{day}:00:15:00 +0100] "GET / HTTP/1.1" 200 42 "-" "Example"'
+    assert LogParser(line).ipaddress is None
 
 
 def test_useragent_escaped_quotes():
